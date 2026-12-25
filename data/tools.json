@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "1.0.0",
+  "schemaVersion": "1.1.0",
   "verifiedAt": "2026-11-22",
   "verifiedFrom": "Spain (EU)",
   "maintainer": {
@@ -98,6 +98,7 @@
       "website": "https://pedra.ai/",
       "websiteEs": "https://pedra.ai/es/",
       "pricingUrl": "https://pedra.ai/es/pricing",
+      "verifiedAt": "2026-12-25",
       "sources": [
         {
           "labelEn": "Pedra official pricing",
@@ -111,8 +112,8 @@
       "currency": "EUR",
       "billingModel": "subscription_ai",
       "subscriptionRequired": true,
-      "subscriptionLabelEn": "Yes (€29/mo or €239/yr)",
-      "subscriptionLabelEs": "Sí (29 €/mes o 239 €/año)",
+      "subscriptionLabelEn": "Yes (€29/mo or €252/yr)",
+      "subscriptionLabelEs": "Sí (29 €/mes o 252 €/año)",
       "europeanLanguages": ["es", "en", "de", "fr", "it", "pt"],
       "photoStagingType": "ai",
       "photoStagingEn": "AI (1–2 credits/photo)",
@@ -139,8 +140,8 @@
       "costCombined1PropertyEs": "29 € de entrada mínima (primer mes de suscripción; 48–56 de 100 créditos si usa 8 clips de vídeo IA)",
       "bestFitEn": "Active agencies publishing many listings every month that also need 360° virtual tours, 2D floor plans and social post scheduling inside one monthly subscription.",
       "bestFitEs": "Agencias con volumen constante cada mes que además necesitan tours virtuales 360°, planos 2D y publicación en redes dentro de una sola cuota mensual.",
-      "tradeoffsEn": "Requires a recurring subscription (€29/mo or €239/yr); AI video animation consumes 5 credits per clip rather than being unlimited like simple zoom.",
-      "tradeoffsEs": "Exige suscripción (29 €/mes o 239 €/año); la animación de vídeo con IA consume 5 créditos por clip en lugar de ser ilimitada como el zoom simple."
+      "tradeoffsEn": "Requires a recurring subscription (€29/mo or €252/yr); AI video animation consumes 5 credits per clip rather than being unlimited like simple zoom.",
+      "tradeoffsEs": "Exige suscripción (29 €/mes o 252 €/año); la animación de vídeo con IA consume 5 créditos por clip en lugar de ser ilimitada como el zoom simple."
     },
     {
       "id": "autoreel",
@@ -149,6 +150,7 @@
       "website": "https://www.autoreelapp.com/",
       "websiteEs": "https://www.autoreelapp.com/",
       "pricingUrl": "https://www.autoreelapp.com/pricing",
+      "verifiedAt": "2026-12-25",
       "sources": [
         {
           "labelEn": "AutoReel official pricing",
@@ -169,8 +171,8 @@
       "photoStagingEn": "AI (bundled in video plan)",
       "photoStagingEs": "IA (incluido en plan de vídeo)",
       "aiVideoFromPhotos": true,
-      "videoTypeEn": "AI from photos (plan quota + €15 extra)",
-      "videoTypeEs": "IA desde fotos (cupo anual + 15 € extra)",
+      "videoTypeEn": "AI from photos (plan quota + €19 extra)",
+      "videoTypeEs": "IA desde fotos (cupo anual + 19 € extra)",
       "cleanUnbrandedVideoCopy": null,
       "cleanUnbrandedEn": "Not detailed on pricing page",
       "cleanUnbrandedEs": "No detallado en su página de precios",
@@ -178,16 +180,16 @@
       "originalsKept": null,
       "freeStartEn": "7-day free trial (cancel anytime)",
       "freeStartEs": "Prueba gratis de 7 días (cancelable)",
-      "publishedPhotoPriceEn": "100 photo edits & staging/year included in Essential; multi-angle staging starts on Growth (regular €56/mo)",
-      "publishedPhotoPriceEs": "100 ediciones y staging de fotos/año en Essential; el staging multiángulo empieza en Growth (tarifa habitual 56 €/mes)",
-      "publishedVideoPriceEn": "Essential regular rate €37/mo annual cycle for 20 videos/year (temporary promo shown on 2026-11-22: €24/mo); €15 per additional video",
-      "publishedVideoPriceEs": "Essential tarifa habitual 37 €/mes en ciclo anual para 20 vídeos/año (promo temporal visible el 22/11/2026: 24 €/mes); 15 € por vídeo adicional",
+      "publishedPhotoPriceEn": "100 photo edits & staging/year included in Essential; multi-angle staging starts on Growth (regular €58/mo)",
+      "publishedPhotoPriceEs": "100 ediciones y staging de fotos/año en Essential; el staging multiángulo empieza en Growth (tarifa habitual 58 €/mes)",
+      "publishedVideoPriceEn": "Essential regular rate €38/mo annual cycle for 20 videos/year (temporary promo shown on 2026-12-25: €28/mo); €19 per additional video",
+      "publishedVideoPriceEs": "Essential tarifa habitual 38 €/mes en ciclo anual para 20 vídeos/año (promo temporal visible el 25/12/2026: 28 €/mes); 19 € por vídeo adicional",
       "cost8PhotosEn": "Bundled in Essential subscription (multi-angle requires Growth)",
       "cost8PhotosEs": "Incluido en la suscripción Essential (multiángulo exige Growth)",
-      "cost1VideoEn": "Requires Essential subscription (€37/mo regular; €15 extra video)",
-      "cost1VideoEs": "Exige suscripción Essential (37 €/mes habitual; 15 € vídeo extra)",
-      "costCombined1PropertyEn": "Requires quarterly/annual plan (Essential regular annual equivalent €444/yr, or active promo)",
-      "costCombined1PropertyEs": "Exige suscripción trimestral o anual (Essential anual habitual equivalente a 444 €/año, o promo vigente)",
+      "cost1VideoEn": "Requires Essential subscription (€38/mo regular; €19 extra video)",
+      "cost1VideoEs": "Exige suscripción Essential (38 €/mes habitual; 19 € vídeo extra)",
+      "costCombined1PropertyEn": "Requires quarterly/annual plan (Essential regular annual equivalent €456/yr, or active promo)",
+      "costCombined1PropertyEs": "Exige suscripción trimestral o anual (Essential anual habitual equivalente a 456 €/año, o promo vigente)",
       "bestFitEn": "Teams producing 20–100 property videos per year that want bundled photo edits, credit rollover and social media effects.",
       "bestFitEs": "Equipos que producen entre 20 y 100 vídeos inmobiliarios al año y quieren ediciones de fotos incluidas, acumulación de créditos y efectos para redes.",
       "tradeoffsEn": "No pay-as-you-go entry without a quarterly or annual subscription; multi-angle staging is gated behind the higher Growth tier; English-only site.",

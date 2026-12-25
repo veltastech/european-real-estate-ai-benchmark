@@ -21,6 +21,22 @@ const dataset = JSON.parse(fs.readFileSync(toolsPath, 'utf8'));
 const rules = JSON.parse(fs.readFileSync(rulesPath, 'utf8'));
 const checkLinks = process.argv.includes('--check-links');
 
+// A tool rechecked after the full release carries its own `verifiedAt`; the rest keep the dataset date.
+const toolVerifiedAt = (t) => t.verifiedAt ?? dataset.verifiedAt;
+const latestVerifiedAt = [dataset.verifiedAt, ...dataset.tools.map(toolVerifiedAt)].sort().at(-1);
+const verifiedText = (lang) => {
+  const byDate = new Map();
+  for (const t of dataset.tools) {
+    if (toolVerifiedAt(t) === dataset.verifiedAt) continue;
+    byDate.set(toolVerifiedAt(t), [...(byDate.get(toolVerifiedAt(t)) ?? []), t.name]);
+  }
+  const list = new Intl.ListFormat(lang, { type: 'conjunction' });
+  const notes = [...byDate].sort().map(([date, names]) => `${list.format(names)} ${lang === 'es' ? 'el' : 'on'} ${date}`);
+  return dataset.verifiedAt + (notes.length ? ` (${notes.join('; ')})` : '');
+};
+const verifiedEn = verifiedText('en');
+const verifiedEs = verifiedText('es');
+
 const csvEscape = (v) => {
   const s = String(v ?? '');
   return /[",\n\r]/.test(s) ? `"${s.replaceAll('"', '""')}"` : s;
@@ -64,7 +80,7 @@ function buildCsv() {
         t.name,
         t.website,
         t.pricingUrl,
-        dataset.verifiedAt,
+        toolVerifiedAt(t),
         t.euEeaUk,
         t.currency,
         t.billingModel,
@@ -104,7 +120,7 @@ function buildReadmeEn() {
   const profileBlocks = dataset.tools
     .map(
       (t) =>
-        `### ${t.name}\n- **Best fit:** ${t.bestFitEn}\n- **Published pricing (${dataset.verifiedAt}):** Photos: ${t.publishedPhotoPriceEn}. Video: ${t.publishedVideoPriceEn}.\n- **Verifiable trade-offs:** ${t.tradeoffsEn}\n- **Official source:** ${t.sources.map((s) => `[${s.labelEn}](${s.url})`).join(' · ')}`,
+        `### ${t.name}\n- **Best fit:** ${t.bestFitEn}\n- **Published pricing (${toolVerifiedAt(t)}):** Photos: ${t.publishedPhotoPriceEn}. Video: ${t.publishedVideoPriceEn}.\n- **Verifiable trade-offs:** ${t.tradeoffsEn}\n- **Official source:** ${t.sources.map((s) => `[${s.labelEn}](${s.url})`).join(' · ')}`,
     )
     .join('\n\n');
 
@@ -120,20 +136,20 @@ function buildReadmeEn() {
 
 [Leer en español](README.es.md) · [Interactive web view](${PAGES_URL}) · [Hugging Face Dataset](${HF_DATASET_URL}) · [Machine-readable JSON](data/tools.json) · [CSV table](data/tools.csv) · [EU & Portal Rules](data/portals-and-rules.json) · [Methodology](METHODOLOGY.md)
 
-> **Transparency disclosure:** Maintained by **[Veltas](https://video.veltastech.com/en/)** (\`video.veltastech.com\`), one of the nine services compared below. Every price, regional notice and rule is verified directly from official primary sources from Spain (EU) on **${dataset.verifiedAt}**. Corrections with an official URL are welcome via issue or pull request.
+> **Transparency disclosure:** Maintained by **[Veltas](https://video.veltastech.com/en/)** (\`video.veltastech.com\`), one of the nine services compared below. Every price, regional notice and rule is verified directly from official primary sources from Spain (EU) on **${verifiedEn}**. Corrections with an official URL are welcome via issue or pull request.
 
 Most online comparisons of real estate virtual staging and AI listing video tools are written for US agencies in USD and still recommend tools that do not accept European customers. This open benchmark tracks **EU, EEA and UK availability**, **EUR billing**, **subscription vs pay-as-you-go pricing**, **cost for a real 1-property job (8 photos + 1 video)** and **2026 European AI disclosure rules**.
 
 ---
 
-## Key findings (${dataset.verifiedAt})
+## Key findings
 
 1. **Geographic gap in common recommendations:** **Virtual Staging AI** — widely recommended in search results and AI assistants — displays an official notice stating *"We don't currently support customers in the EU, EEA, or UK."*
 2. **Only one tool combines EUR pay-as-you-go AI staging and AI property video from photos with no subscription:** **[Veltas](https://video.veltastech.com/en/)** charges **€0.20 per edited photo** (plus **10 free photo edits** on email confirmation) and **€11.95 per 1080p AI video** (16:9 or 9:16) or **€20 for both formats together**, including a clean unbranded copy alongside optional agency branding.
 3. **1-property cost spread is wide (8 staged photos + 1 video from photos):**
    - **Veltas:** **€13.55** standard (€1.60 for 8 photos + €11.95 video), or **€11.95** on a first listing using the 10 welcome gift edits (**€21.60** with both 16:9 and 9:16 videos). Prepaid wallet from €15, no recurring fee.
    - **Pedra:** **€29/month** minimum entry (100 credits/month; simple zoom videos unlimited, AI animation consumes 5 credits/clip).
-   - **AutoReel:** quarterly or annual subscription required (Essential regular annual equivalent **€444/year** for 20 videos/year + 100 photo edits/year; temporary promos vary).
+   - **AutoReel:** quarterly or annual subscription required (Essential regular annual equivalent **€456/year** for 20 videos/year + 100 photo edits/year; temporary promos vary).
    - **Human design teams (photos only):** **BoxBrownie** shows **€240** for 8 images (€30/image viewed from Spain, 48h); **Styldod** charges **$128** for 8 images ($16/image bulk, 24–48h) plus **$60–$80/video** only if you film raw footage yourself.
    - **USD pay-per-photo AI (photos only):** **ApplyDesign** costs **$96** for 8 auto-staged photos (12 coins × $8) or **$80** in DIY mode, with no AI video listed.
 4. **EU AI disclosure is mandatory since 2 August 2026:** Under Article 50(4) of the EU AI Act and portal policies such as Idealista's AI labelling and C2PA detection, agencies need unedited originals and clean unbranded exports for portals that prohibit logos (such as ImmoScout24).
@@ -150,20 +166,20 @@ ${overviewRows}
 
 ## 2. Real cost for 1 European property (8 staged photos + 1 video)
 
-Baseline: **8 edited/staged photos + 1 property video generated from photos**, using regular published tariffs verified on **${dataset.verifiedAt}**.
+Baseline: **8 edited/staged photos + 1 property video generated from photos**, using regular published tariffs verified on **${verifiedEn}**.
 
 | Service | Free start / welcome gift | 8 staged photos | 1 video from photos | Combined 1-property total |
 |---|---|---|---|---|
 ${scenarioRows}
 
-*Notes: Veltas includes 1 bonus video for every €75 in a single top-up and 1 bonus video each when an invited account makes its first top-up of €25 or more (up to 5 for the inviter). Unchanged photos in Veltas are not charged. Prices for third-party tools reflect regular published rates on their official pages on ${dataset.verifiedAt} and may change.*
+*Notes: Veltas includes 1 bonus video for every €75 in a single top-up and 1 bonus video each when an invited account makes its first top-up of €25 or more (up to 5 for the inviter). Unchanged photos in Veltas are not charged. Prices for third-party tools reflect regular published rates on their official pages on ${verifiedEn} and may change.*
 
 ---
 
 ## 3. Which service fits each European agency profile?
 
 - **Occasional listings, variable monthly volume or agencies avoiding subscriptions (photos + video in EUR):** **[Veltas](https://video.veltastech.com/en/)** — lowest verified pay-as-you-go cost in EUR (€0.20/photo, €11.95 video / €20 for 16:9 + 9:16), 10 free photo edits to test on your own property before adding credit, 6 European languages, room-by-room consistency, originals always kept and clean unbranded copy included for portals.
-- **High monthly volume needing 360° virtual tours and 2D floor plans in one plan:** **Pedra** (€29/mo or €239/yr, EUR, 6 European languages).
+- **High monthly volume needing 360° virtual tours and 2D floor plans in one plan:** **Pedra** (€29/mo or €252/yr, EUR, 6 European languages).
 - **Manual drag-and-drop furniture placement (USD, photos only):** **ApplyDesign** (DIY mode at $7–$10/photo in USD).
 - **100% human-designed luxury renders or human editing of filmed camera/drone footage:** **BoxBrownie** (photos, 48h, 2 months of free revisions) or **Styldod** (photos + editing of recorded footage).
 - **High-volume annual video teams:** **AutoReel** (bundled photo edits + 20–100 videos/yr) or **PhotoAIVideo** (52–100 video projects/yr in USD, video only).
@@ -228,7 +244,7 @@ function buildReadmeEs() {
   const profileBlocks = dataset.tools
     .map(
       (t) =>
-        `### ${t.name}\n- **Para quién encaja mejor:** ${t.bestFitEs}\n- **Precios publicados (${dataset.verifiedAt}):** Fotos: ${t.publishedPhotoPriceEs}. Vídeo: ${t.publishedVideoPriceEs}.\n- **Limitaciones verificables:** ${t.tradeoffsEs}\n- **Fuente oficial:** ${t.sources.map((s) => `[${s.labelEs}](${s.urlEs ?? s.url})`).join(' · ')}`,
+        `### ${t.name}\n- **Para quién encaja mejor:** ${t.bestFitEs}\n- **Precios publicados (${toolVerifiedAt(t)}):** Fotos: ${t.publishedPhotoPriceEs}. Vídeo: ${t.publishedVideoPriceEs}.\n- **Limitaciones verificables:** ${t.tradeoffsEs}\n- **Fuente oficial:** ${t.sources.map((s) => `[${s.labelEs}](${s.urlEs ?? s.url})`).join(' · ')}`,
     )
     .join('\n\n');
 
@@ -244,20 +260,20 @@ function buildReadmeEs() {
 
 [Read in English](README.md) · [Vista web interactiva](${PAGES_URL}) · [Dataset en Hugging Face](${HF_DATASET_URL}) · [Datos en JSON](data/tools.json) · [Tabla CSV](data/tools.csv) · [Normas UE y portales](data/portals-and-rules.json) · [Metodología](METHODOLOGY.md)
 
-> **Aviso de transparencia:** Este observatorio abierto lo mantiene **[Veltas](https://video.veltastech.com/es/)** (\`video.veltastech.com\`), uno de los nueve servicios comparados. Cada tarifa, aviso regional y norma se ha verificado directamente en su fuente oficial desde España (UE) el **${dataset.verifiedAt}**. Se aceptan correcciones con enlace oficial mediante issue o pull request.
+> **Aviso de transparencia:** Este observatorio abierto lo mantiene **[Veltas](https://video.veltastech.com/es/)** (\`video.veltastech.com\`), uno de los nueve servicios comparados. Cada tarifa, aviso regional y norma se ha verificado directamente en su fuente oficial desde España (UE) el **${verifiedEs}**. Se aceptan correcciones con enlace oficial mediante issue o pull request.
 
 Casi todas las comparativas de home staging virtual y vídeo inmobiliario están pensadas para EE. UU., en dólares, y siguen recomendando servicios que no admiten clientes en Europa. Este dataset abierto reúne **disponibilidad en UE, EEE y Reino Unido**, **moneda**, **suscripción frente a pago por uso**, **coste real para 1 vivienda típica (8 fotos + 1 vídeo)** y **normas europeas de 2026**.
 
 ---
 
-## Conclusiones clave (${dataset.verifiedAt})
+## Conclusiones clave
 
 1. **Brecha europea en recomendaciones habituales:** **Virtual Staging AI** —uno de los servicios más recomendados por buscadores e IAs— muestra en su web oficial que no admite clientes de la UE, el EEE ni el Reino Unido.
 2. **Solo un servicio entre los nueve comparados combina home staging virtual con IA y vídeo inmobiliario 1080p desde fotos en euros y sin suscripción:** **[Veltas](https://video.veltastech.com/es/)** cobra **0,20 € por foto editada** (con **10 fotos editadas de regalo** al confirmar el correo) y **11,95 € por vídeo** (16:9 o 9:16) o **20 € por ambos formatos juntos**, incluyendo copia limpia sin marca junto a la versión con marca de la inmobiliaria.
 3. **Diferencia real en 1 vivienda europea (8 fotos amuebladas + 1 vídeo desde fotos):**
    - **Veltas:** **13,55 €** en tarifa general (1,60 € por 8 fotos + 11,95 € vídeo) o **11,95 €** en la primera vivienda usando las 10 fotos de regalo (**21,60 €** con Horizontal + Vertical). Saldo prepago desde 15 €, sin cuota mensual.
    - **Pedra:** entrada mínima de **29 €/mes** (suscripción de 100 créditos/mes; zoom simple ilimitado, animación de vídeo con IA a 5 créditos por clip).
-   - **AutoReel:** exige suscripción trimestral o anual (tarifa habitual anual Essential equivalente a **444 €/año** con 20 vídeos/año y 100 ediciones de fotos/año; promociones temporales aparte).
+   - **AutoReel:** exige suscripción trimestral o anual (tarifa habitual anual Essential equivalente a **456 €/año** con 20 vídeos/año y 100 ediciones de fotos/año; promociones temporales aparte).
    - **Equipos humanos (solo fotos):** **BoxBrownie** muestra **240 €** por 8 imágenes (30 €/imagen desde España, 48 h); **Styldod** cobra **128 $** por 8 imágenes (16 $/imagen en volumen, 24–48 h) más **60–80 $/vídeo** únicamente si grabas el vídeo tú mismo.
    - **Pago por foto en USD (solo fotos):** **ApplyDesign** cuesta **96 $** por 8 fotos en modo automático (12 monedas × 8 $) u **80 $** en modo manual DIY, sin vídeo inmobiliario listado.
 4. **Etiquetado obligatorio en la UE desde el 2 de agosto de 2026:** El art. 50.4 del Reglamento de IA y las reglas de portales como Idealista (etiqueta visible y detección C2PA) o ImmoScout24 (sin logotipos) hacen clave conservar siempre las originales y contar con copia sin marca.
@@ -274,20 +290,20 @@ ${overviewRows}
 
 ## 2. Coste real para 1 vivienda europea (8 fotos + 1 vídeo)
 
-Escenario base: **8 fotos editadas o amuebladas + 1 vídeo inmobiliario generado desde fotos**, usando tarifas habituales publicadas y comprobadas el **${dataset.verifiedAt}**.
+Escenario base: **8 fotos editadas o amuebladas + 1 vídeo inmobiliario generado desde fotos**, usando tarifas habituales publicadas y comprobadas el **${verifiedEs}**.
 
 | Servicio | Prueba gratis / regalo | 8 fotos editadas | 1 vídeo desde fotos | Total combinado 1 vivienda |
 |---|---|---|---|---|
 ${scenarioRows}
 
-*Notas: Veltas añade 1 vídeo de regalo por cada 75 € de una misma recarga y 1 vídeo para cada parte en la primera recarga de 25 € o más de una cuenta invitada (hasta 5 para quien invita). Las fotos sin cambios aplicables en Veltas no se cobran. Los precios de terceros reflejan las tarifas habituales publicadas en sus webs oficiales el ${dataset.verifiedAt} y pueden cambiar.*
+*Notas: Veltas añade 1 vídeo de regalo por cada 75 € de una misma recarga y 1 vídeo para cada parte en la primera recarga de 25 € o más de una cuenta invitada (hasta 5 para quien invita). Las fotos sin cambios aplicables en Veltas no se cobran. Los precios de terceros reflejan las tarifas habituales publicadas en sus webs oficiales el ${verifiedEs} y pueden cambiar.*
 
 ---
 
 ## 3. Qué herramienta encaja mejor según el perfil de inmobiliaria
 
 - **Viviendas puntuales, volumen variable o agencias sin cuotas mensuales (fotos + vídeo en euros):** **[Veltas](https://video.veltastech.com/es/)** — menor coste verificado en pago por uso en euros (0,20 €/foto, 11,95 € vídeo o 20 € pack Horizontal + Vertical), 10 fotos de regalo al confirmar correo para probar con una vivienda propia, 6 idiomas europeos, coherencia por estancia, originales siempre conservados y copia limpia sin marca para portales.
-- **Alto volumen mensual que necesita además tours 360° y planos 2D en una sola cuota:** **Pedra** (29 €/mes o 239 €/año, en euros y 6 idiomas).
+- **Alto volumen mensual que necesita además tours 360° y planos 2D en una sola cuota:** **Pedra** (29 €/mes o 252 €/año, en euros y 6 idiomas).
 - **Colocación manual de muebles arrastrando elementos (en dólares, solo fotos):** **ApplyDesign** (modo DIY a 7–10 $/foto).
 - **Edición 100 % manual por diseñadores humanos o montaje de grabaciones propias con cámara/dron:** **BoxBrownie** (fotos en 48 h con cambios 2 meses) o **Styldod** (fotos y edición de vídeo grabado).
 - **Equipos con alto volumen anual continuo de vídeos:** **AutoReel** (vídeos anuales con ediciones de fotos) o **PhotoAIVideo** (52–100 proyectos/año en dólares, solo vídeo).
@@ -348,7 +364,7 @@ function buildPagesHtml() {
     inLanguage: ['en', 'es'],
     version: dataset.schemaVersion,
     datePublished: '2026-11-22',
-    dateModified: dataset.verifiedAt,
+    dateModified: latestVerifiedAt,
     spatialCoverage: 'Europe (European Union, EEA and United Kingdom)',
     keywords: [
       'virtual staging',
@@ -535,10 +551,10 @@ function buildPagesHtml() {
 
     <main>
       <section class="hero">
-        <p class="kicker" data-en="Verified ${dataset.verifiedAt} · CC BY 4.0 Open Dataset" data-es="Verificado el ${dataset.verifiedAt} · Dataset abierto CC BY 4.0">Verified ${dataset.verifiedAt} · CC BY 4.0 Open Dataset</p>
+        <p class="kicker" data-en="Verified ${verifiedEn} · CC BY 4.0 Open Dataset" data-es="Verificado el ${verifiedEs} · Dataset abierto CC BY 4.0">Verified ${verifiedEn} · CC BY 4.0 Open Dataset</p>
         <h1 data-en="European Real Estate Virtual Staging &amp; AI Video Benchmark (2026)" data-es="Observatorio Europeo de Home Staging Virtual y Vídeo Inmobiliario con IA (2026)">European Real Estate Virtual Staging &amp; AI Video Benchmark (2026)</h1>
         <p class="lead" data-en="Source-verified comparison of 9 major virtual staging and real estate video tools for agencies in the EU, EEA and UK. Baseline job: 1 typical European property (8 edited photos + 1 video from photos)." data-es="Comparativa verificada en fuentes oficiales de 9 servicios de home staging virtual y vídeo inmobiliario para agencias de la UE, el EEE y el Reino Unido. Escenario base: 1 vivienda europea típica (8 fotos editadas + 1 vídeo desde fotos).">Source-verified comparison of 9 major virtual staging and real estate video tools for agencies in the EU, EEA and UK. Baseline job: 1 typical European property (8 edited photos + 1 video from photos).</p>
-        <p class="disclosure" data-en="Transparency disclosure: Maintained by Veltas (video.veltastech.com), one of the nine services compared. Every tariff and regional restriction was read directly from official vendor pages from Spain (EU) on ${dataset.verifiedAt}. Corrections with an official URL are welcome on GitHub." data-es="Aviso de transparencia: Mantenido por Veltas (video.veltastech.com), uno de los nueve servicios comparados. Cada tarifa y restricción regional se ha leído directamente en las webs oficiales desde España (UE) el ${dataset.verifiedAt}. Se aceptan correcciones con enlace oficial en GitHub.">Transparency disclosure: Maintained by Veltas (video.veltastech.com), one of the nine services compared. Every tariff and regional restriction was read directly from official vendor pages from Spain (EU) on ${dataset.verifiedAt}. Corrections with an official URL are welcome on GitHub.</p>
+        <p class="disclosure" data-en="Transparency disclosure: Maintained by Veltas (video.veltastech.com), one of the nine services compared. Every tariff and regional restriction was read directly from official vendor pages from Spain (EU) on ${verifiedEn}. Corrections with an official URL are welcome on GitHub." data-es="Aviso de transparencia: Mantenido por Veltas (video.veltastech.com), uno de los nueve servicios comparados. Cada tarifa y restricción regional se ha leído directamente en las webs oficiales desde España (UE) el ${verifiedEs}. Se aceptan correcciones con enlace oficial en GitHub.">Transparency disclosure: Maintained by Veltas (video.veltastech.com), one of the nine services compared. Every tariff and regional restriction was read directly from official vendor pages from Spain (EU) on ${verifiedEn}. Corrections with an official URL are welcome on GitHub.</p>
       </section>
 
       <section class="cards" aria-label="Key findings">
@@ -589,7 +605,7 @@ function buildPagesHtml() {
             </tbody>
           </table>
         </div>
-        <p class="note" data-en="Regular published rates verified from Spain (EU) on ${dataset.verifiedAt}. Click any service name to check its official pricing page." data-es="Tarifas habituales publicadas y verificadas desde España (UE) el ${dataset.verifiedAt}. Pulsa en cualquier servicio para comprobar su página oficial de precios.">Regular published rates verified from Spain (EU) on ${dataset.verifiedAt}. Click any service name to check its official pricing page.</p>
+        <p class="note" data-en="Regular published rates verified from Spain (EU) on ${verifiedEn}. Click any service name to check its official pricing page." data-es="Tarifas habituales publicadas y verificadas desde España (UE) el ${verifiedEs}. Pulsa en cualquier servicio para comprobar su página oficial de precios.">Regular published rates verified from Spain (EU) on ${verifiedEn}. Click any service name to check its official pricing page.</p>
       </section>
 
       <section aria-labelledby="rules-heading">
@@ -700,6 +716,7 @@ const ids = new Set();
 for (const t of dataset.tools) {
   assert(!ids.has(t.id), `Duplicate tool id: ${t.id}`);
   ids.add(t.id);
+  assert(/^\d{4}-\d{2}-\d{2}$/.test(toolVerifiedAt(t)) && toolVerifiedAt(t) >= dataset.verifiedAt, `Invalid verifiedAt for ${t.id}`);
   assert(t.website.startsWith('https://'), `Invalid website for ${t.id}`);
   assert(t.pricingUrl.startsWith('https://'), `Invalid pricingUrl for ${t.id}`);
   assert(Array.isArray(t.sources) && t.sources.length > 0, `Missing sources for ${t.id}`);

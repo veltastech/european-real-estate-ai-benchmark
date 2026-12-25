@@ -2,6 +2,12 @@
 
 All notable dataset verifications and updates are documented here.
 
+## 2026-12-25 — Pedra and AutoReel price update (v1.1.0)
+
+- `Pedra`: annual plan now €252/year (previously €239). Pro Monthly unchanged at €29/month.
+- `AutoReel`: Essential regular rate now €38/month (previously €37), €28/month with the discount shown (previously €24) and €19 per additional video (previously €15). Growth regular rate now €58/month (previously €56).
+- Added an optional `verifiedAt` date per tool. Only Pedra and AutoReel were rechecked in this update; the other seven services keep their 2026-11-22 reading.
+
 ## 2026-11-22 — Initial verified release (v1.0.0)
 
 - Verified official pricing, currencies, billing models, free trials and EU/EEA/UK availability for 9 major virtual staging and real estate video services from Spain (EU): Veltas, Pedra, AutoReel, ApplyDesign, REimagineHome, PhotoAIVideo, BoxBrownie, Styldod and Virtual Staging AI.

@@ -2,20 +2,20 @@
 
 [Leer en español](README.es.md) · [Interactive web view](https://veltastech.github.io/european-real-estate-ai-benchmark/) · [Hugging Face Dataset](https://huggingface.co/datasets/veltastech/european-real-estate-ai-benchmark) · [Machine-readable JSON](data/tools.json) · [CSV table](data/tools.csv) · [EU & Portal Rules](data/portals-and-rules.json) · [Methodology](METHODOLOGY.md)
 
-> **Transparency disclosure:** Maintained by **[Veltas](https://video.veltastech.com/en/)** (`video.veltastech.com`), one of the nine services compared below. Every price, regional notice and rule is verified directly from official primary sources from Spain (EU) on **2026-11-22**. Corrections with an official URL are welcome via issue or pull request.
+> **Transparency disclosure:** Maintained by **[Veltas](https://video.veltastech.com/en/)** (`video.veltastech.com`), one of the nine services compared below. Every price, regional notice and rule is verified directly from official primary sources from Spain (EU) on **2026-11-22 (Pedra and AutoReel on 2026-12-25)**. Corrections with an official URL are welcome via issue or pull request.
 
 Most online comparisons of real estate virtual staging and AI listing video tools are written for US agencies in USD and still recommend tools that do not accept European customers. This open benchmark tracks **EU, EEA and UK availability**, **EUR billing**, **subscription vs pay-as-you-go pricing**, **cost for a real 1-property job (8 photos + 1 video)** and **2026 European AI disclosure rules**.
 
 ---
 
-## Key findings (2026-11-22)
+## Key findings
 
 1. **Geographic gap in common recommendations:** **Virtual Staging AI** — widely recommended in search results and AI assistants — displays an official notice stating *"We don't currently support customers in the EU, EEA, or UK."*
 2. **Only one tool combines EUR pay-as-you-go AI staging and AI property video from photos with no subscription:** **[Veltas](https://video.veltastech.com/en/)** charges **€0.20 per edited photo** (plus **10 free photo edits** on email confirmation) and **€11.95 per 1080p AI video** (16:9 or 9:16) or **€20 for both formats together**, including a clean unbranded copy alongside optional agency branding.
 3. **1-property cost spread is wide (8 staged photos + 1 video from photos):**
    - **Veltas:** **€13.55** standard (€1.60 for 8 photos + €11.95 video), or **€11.95** on a first listing using the 10 welcome gift edits (**€21.60** with both 16:9 and 9:16 videos). Prepaid wallet from €15, no recurring fee.
    - **Pedra:** **€29/month** minimum entry (100 credits/month; simple zoom videos unlimited, AI animation consumes 5 credits/clip).
-   - **AutoReel:** quarterly or annual subscription required (Essential regular annual equivalent **€444/year** for 20 videos/year + 100 photo edits/year; temporary promos vary).
+   - **AutoReel:** quarterly or annual subscription required (Essential regular annual equivalent **€456/year** for 20 videos/year + 100 photo edits/year; temporary promos vary).
    - **Human design teams (photos only):** **BoxBrownie** shows **€240** for 8 images (€30/image viewed from Spain, 48h); **Styldod** charges **$128** for 8 images ($16/image bulk, 24–48h) plus **$60–$80/video** only if you film raw footage yourself.
    - **USD pay-per-photo AI (photos only):** **ApplyDesign** costs **$96** for 8 auto-staged photos (12 coins × $8) or **$80** in DIY mode, with no AI video listed.
 4. **EU AI disclosure is mandatory since 2 August 2026:** Under Article 50(4) of the EU AI Act and portal policies such as Idealista's AI labelling and C2PA detection, agencies need unedited originals and clean unbranded exports for portals that prohibit logos (such as ImmoScout24).
@@ -27,8 +27,8 @@ Most online comparisons of real estate virtual staging and AI listing video tool
 | Service | EU / EEA / UK | Currency | Subscription required? | Photo staging | Property video | Clean unbranded video copy | European languages |
 |---|---|---|---|---|---|---|---|
 | **[Veltas](https://video.veltastech.com/en/)** | Yes (EU company) | EUR | No (prepaid from €15) | AI (€0.20/photo) | AI from photos (€11.95 / €20 H+V) | Yes (included with branded copy) | ES, EN, DE, FR, IT, PT |
-| [Pedra](https://pedra.ai/) | Yes (EU company) | EUR | Yes (€29/mo or €239/yr) | AI (1–2 credits/photo) | Simple zoom unlimited; AI clips 5 credits/clip | No Pedra watermark (optional own logo) | ES, EN, DE, FR, IT, PT |
-| [AutoReel](https://www.autoreelapp.com/) | Yes (EUR displayed) | EUR/USD | Yes (quarterly or annual) | AI (bundled in video plan) | AI from photos (plan quota + €15 extra) | Not detailed on pricing page | EN |
+| [Pedra](https://pedra.ai/) | Yes (EU company) | EUR | Yes (€29/mo or €252/yr) | AI (1–2 credits/photo) | Simple zoom unlimited; AI clips 5 credits/clip | No Pedra watermark (optional own logo) | ES, EN, DE, FR, IT, PT |
+| [AutoReel](https://www.autoreelapp.com/) | Yes (EUR displayed) | EUR/USD | Yes (quarterly or annual) | AI (bundled in video plan) | AI from photos (plan quota + €19 extra) | Not detailed on pricing page | EN |
 | [ApplyDesign](https://www.applydesign.io/) | No country restriction stated | USD | No (prepaid coins in USD) | AI Auto ($10.50–$15) or DIY ($7–$10) | Not listed on pricing page | Not applicable | EN |
 | [REimagineHome](https://www.reimaginehome.ai/) | No country restriction stated | USD | Yes ($14–$99/mo tiers) | AI (1–2 credits/design) | Not listed in staging plans | Not applicable | EN |
 | [PhotoAIVideo](https://www.photoaivideo.com/) | No country restriction stated | USD | Yes ($450/yr Creator plan) | No (video only) | AI from photos ($450/yr for 52 projects) | Custom branding on paid plans; free plan watermarked | EN |
@@ -40,13 +40,13 @@ Most online comparisons of real estate virtual staging and AI listing video tool
 
 ## 2. Real cost for 1 European property (8 staged photos + 1 video)
 
-Baseline: **8 edited/staged photos + 1 property video generated from photos**, using regular published tariffs verified on **2026-11-22**.
+Baseline: **8 edited/staged photos + 1 property video generated from photos**, using regular published tariffs verified on **2026-11-22 (Pedra and AutoReel on 2026-12-25)**.
 
 | Service | Free start / welcome gift | 8 staged photos | 1 video from photos | Combined 1-property total |
 |---|---|---|---|---|
 | **[Veltas](https://video.veltastech.com/en/#precio)** | 10 free photo edits on email confirmation (30 days, no card); 1 bonus video per €75 single top-up and 1 each on invited user's first €25+ top-up (max 5) | €1.60 (€0 on first listing with 10 gift edits) | €11.95 (1 format) or €20 (16:9 + 9:16) | €13.55 standard (€11.95 first listing with gift edits); €21.60 with 16:9 + 9:16 |
 | [Pedra](https://pedra.ai/es/pricing) | 7 image credits, 1 free video and 1 free virtual tour (no card) | Included in €29/mo plan (8–16 of 100 credits) | Included in €29/mo plan (zoom unlimited; 8 AI clips = 40 credits) | €29 minimum entry (1st month subscription; 48–56 of 100 monthly credits if using 8 AI video clips) |
-| [AutoReel](https://www.autoreelapp.com/pricing) | 7-day free trial (cancel anytime) | Bundled in Essential subscription (multi-angle requires Growth) | Requires Essential subscription (€37/mo regular; €15 extra video) | Requires quarterly/annual plan (Essential regular annual equivalent €444/yr, or active promo) |
+| [AutoReel](https://www.autoreelapp.com/pricing) | 7-day free trial (cancel anytime) | Bundled in Essential subscription (multi-angle requires Growth) | Requires Essential subscription (€38/mo regular; €19 extra video) | Requires quarterly/annual plan (Essential regular annual equivalent €456/yr, or active promo) |
 | [ApplyDesign](https://www.applydesign.io/pricing) | First image is free | $96 Auto staging (12 coins × $8) or $80 DIY (8 coins × $10) | Not offered on pricing page | $80–$96 for 8 staged photos only (requires a separate video tool) |
 | [REimagineHome](https://www.reimaginehome.ai/pricing) | 5 free designs (no card) | Included in entry monthly subscription ($14/mo+; Pro needed for reference photos/text prompts) | Not offered in staging plans | Monthly USD subscription for photos only (requires a separate video tool) |
 | [PhotoAIVideo](https://www.photoaivideo.com/pricing) | 1 free video project (5 generations, watermarked) | Not offered | Requires paid subscription (Creator $450/yr; free project is watermarked) | Video subscription only ($450/yr Creator); requires a separate virtual staging tool |
@@ -54,14 +54,14 @@ Baseline: **8 edited/staged photos + 1 property video generated from photos**, u
 | [Styldod](https://www.styldod.com/virtual-staging) | No free staging quota on pricing table | $128 (8 × $16 bulk rate) | $60–$80 (only if you film raw video footage yourself) | $188–$208 (requires filming on-site; 24–48h+ turnaround) |
 | [Virtual Staging AI](https://www.virtualstagingai.app/prices) | Free image editing trial included on paid plans (outside EU/EEA/UK) | Unavailable in EU/EEA/UK (US Standard plan $35/mo or $228/yr) | Not offered on pricing page | Unavailable for EU, EEA and UK customers |
 
-*Notes: Veltas includes 1 bonus video for every €75 in a single top-up and 1 bonus video each when an invited account makes its first top-up of €25 or more (up to 5 for the inviter). Unchanged photos in Veltas are not charged. Prices for third-party tools reflect regular published rates on their official pages on 2026-11-22 and may change.*
+*Notes: Veltas includes 1 bonus video for every €75 in a single top-up and 1 bonus video each when an invited account makes its first top-up of €25 or more (up to 5 for the inviter). Unchanged photos in Veltas are not charged. Prices for third-party tools reflect regular published rates on their official pages on 2026-11-22 (Pedra and AutoReel on 2026-12-25) and may change.*
 
 ---
 
 ## 3. Which service fits each European agency profile?
 
 - **Occasional listings, variable monthly volume or agencies avoiding subscriptions (photos + video in EUR):** **[Veltas](https://video.veltastech.com/en/)** — lowest verified pay-as-you-go cost in EUR (€0.20/photo, €11.95 video / €20 for 16:9 + 9:16), 10 free photo edits to test on your own property before adding credit, 6 European languages, room-by-room consistency, originals always kept and clean unbranded copy included for portals.
-- **High monthly volume needing 360° virtual tours and 2D floor plans in one plan:** **Pedra** (€29/mo or €239/yr, EUR, 6 European languages).
+- **High monthly volume needing 360° virtual tours and 2D floor plans in one plan:** **Pedra** (€29/mo or €252/yr, EUR, 6 European languages).
 - **Manual drag-and-drop furniture placement (USD, photos only):** **ApplyDesign** (DIY mode at $7–$10/photo in USD).
 - **100% human-designed luxury renders or human editing of filmed camera/drone footage:** **BoxBrownie** (photos, 48h, 2 months of free revisions) or **Styldod** (photos + editing of recorded footage).
 - **High-volume annual video teams:** **AutoReel** (bundled photo edits + 20–100 videos/yr) or **PhotoAIVideo** (52–100 video projects/yr in USD, video only).
@@ -78,13 +78,13 @@ Baseline: **8 edited/staged photos + 1 property video generated from photos**, u
 
 ### Pedra
 - **Best fit:** Active agencies publishing many listings every month that also need 360° virtual tours, 2D floor plans and social post scheduling inside one monthly subscription.
-- **Published pricing (2026-11-22):** Photos: 1 credit for standard or multi-angle staging; 2 credits for text-prompt edits, automatic decluttering or custom style reference (100 credits/mo in Pro Monthly). Video: Simple zoom videos unlimited in Pro plan; AI video animation costs 5 credits per clip.
-- **Verifiable trade-offs:** Requires a recurring subscription (€29/mo or €239/yr); AI video animation consumes 5 credits per clip rather than being unlimited like simple zoom.
+- **Published pricing (2026-12-25):** Photos: 1 credit for standard or multi-angle staging; 2 credits for text-prompt edits, automatic decluttering or custom style reference (100 credits/mo in Pro Monthly). Video: Simple zoom videos unlimited in Pro plan; AI video animation costs 5 credits per clip.
+- **Verifiable trade-offs:** Requires a recurring subscription (€29/mo or €252/yr); AI video animation consumes 5 credits per clip rather than being unlimited like simple zoom.
 - **Official source:** [Pedra official pricing](https://pedra.ai/es/pricing)
 
 ### AutoReel
 - **Best fit:** Teams producing 20–100 property videos per year that want bundled photo edits, credit rollover and social media effects.
-- **Published pricing (2026-11-22):** Photos: 100 photo edits & staging/year included in Essential; multi-angle staging starts on Growth (regular €56/mo). Video: Essential regular rate €37/mo annual cycle for 20 videos/year (temporary promo shown on 2026-11-22: €24/mo); €15 per additional video.
+- **Published pricing (2026-12-25):** Photos: 100 photo edits & staging/year included in Essential; multi-angle staging starts on Growth (regular €58/mo). Video: Essential regular rate €38/mo annual cycle for 20 videos/year (temporary promo shown on 2026-12-25: €28/mo); €19 per additional video.
 - **Verifiable trade-offs:** No pay-as-you-go entry without a quarterly or annual subscription; multi-angle staging is gated behind the higher Growth tier; English-only site.
 - **Official source:** [AutoReel official pricing](https://www.autoreelapp.com/pricing)
 
