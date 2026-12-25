@@ -2,7 +2,7 @@
 
 [Read in English](README.md) · [Vista web interactiva](https://veltastech.github.io/european-real-estate-ai-benchmark/) · [Dataset en Hugging Face](https://huggingface.co/datasets/veltastech/european-real-estate-ai-benchmark) · [Datos en JSON](data/tools.json) · [Tabla CSV](data/tools.csv) · [Normas UE y portales](data/portals-and-rules.json) · [Metodología](METHODOLOGY.md)
 
-> **Aviso de transparencia:** Este observatorio abierto lo mantiene **[Veltas](https://video.veltastech.com/es/)** (`video.veltastech.com`), uno de los nueve servicios comparados. Cada tarifa, aviso regional y norma se ha verificado directamente en su fuente oficial desde España (UE) el **2026-11-22 (Pedra y AutoReel el 2026-12-25)**. Se aceptan correcciones con enlace oficial mediante issue o pull request.
+> **Aviso de transparencia:** Este observatorio abierto lo mantiene **[Veltas](https://video.veltastech.com/es/)** (`video.veltastech.com`), uno de los nueve servicios comparados. Cada tarifa, aviso regional y norma se ha verificado directamente en su fuente oficial desde España (UE) el **2026-11-22 (Pedra, AutoReel, REimagineHome y BoxBrownie el 2026-12-25)**. Se aceptan correcciones con enlace oficial mediante issue o pull request.
 
 Casi todas las comparativas de home staging virtual y vídeo inmobiliario están pensadas para EE. UU., en dólares, y siguen recomendando servicios que no admiten clientes en Europa. Este dataset abierto reúne **disponibilidad en UE, EEE y Reino Unido**, **moneda**, **suscripción frente a pago por uso**, **coste real para 1 vivienda típica (8 fotos + 1 vídeo)** y **normas europeas de 2026**.
 
@@ -16,7 +16,7 @@ Casi todas las comparativas de home staging virtual y vídeo inmobiliario están
    - **Veltas:** **13,55 €** en tarifa general (1,60 € por 8 fotos + 11,95 € vídeo) o **11,95 €** en la primera vivienda usando las 10 fotos de regalo (**21,60 €** con Horizontal + Vertical). Saldo prepago desde 15 €, sin cuota mensual.
    - **Pedra:** entrada mínima de **29 €/mes** (suscripción de 100 créditos/mes; zoom simple ilimitado, animación de vídeo con IA a 5 créditos por clip).
    - **AutoReel:** exige suscripción trimestral o anual (tarifa habitual anual Essential equivalente a **456 €/año** con 20 vídeos/año y 100 ediciones de fotos/año; promociones temporales aparte).
-   - **Equipos humanos (solo fotos):** **BoxBrownie** muestra **240 €** por 8 imágenes (30 €/imagen desde España, 48 h); **Styldod** cobra **128 $** por 8 imágenes (16 $/imagen en volumen, 24–48 h) más **60–80 $/vídeo** únicamente si grabas el vídeo tú mismo.
+   - **Equipos humanos (solo fotos):** **BoxBrownie** muestra **168 €** por 8 imágenes (21 €/imagen desde España, 48 h); **Styldod** cobra **128 $** por 8 imágenes (16 $/imagen en volumen, 24–48 h) más **60–80 $/vídeo** únicamente si grabas el vídeo tú mismo.
    - **Pago por foto en USD (solo fotos):** **ApplyDesign** cuesta **96 $** por 8 fotos en modo automático (12 monedas × 8 $) u **80 $** en modo manual DIY, sin vídeo inmobiliario listado.
 4. **Etiquetado obligatorio en la UE desde el 2 de agosto de 2026:** El art. 50.4 del Reglamento de IA y las reglas de portales como Idealista (etiqueta visible y detección C2PA) o ImmoScout24 (sin logotipos) hacen clave conservar siempre las originales y contar con copia sin marca.
 
@@ -30,9 +30,9 @@ Casi todas las comparativas de home staging virtual y vídeo inmobiliario están
 | [Pedra](https://pedra.ai/es/) | Sí (empresa de la UE) | EUR | Sí (29 €/mes o 252 €/año) | IA (1–2 créditos/foto) | Zoom simple ilimitado; clips IA 5 créditos/clip | Sin marca de Pedra (logo propio opcional) | ES, EN, DE, FR, IT, PT |
 | [AutoReel](https://www.autoreelapp.com/) | Sí (muestra precios en EUR) | EUR/USD | Sí (trimestral o anual) | IA (incluido en plan de vídeo) | IA desde fotos (cupo anual + 19 € extra) | No detallado en su página de precios | EN |
 | [ApplyDesign](https://www.applydesign.io/) | Sin restricción de país indicada | USD | No (monedas prepago en USD) | IA Auto (10,50–15 $) o DIY (7–10 $) | No listado en su página de precios | No aplica | EN |
-| [REimagineHome](https://www.reimaginehome.ai/) | Sin restricción de país indicada | USD | Sí (planes de 14 a 99 $/mes) | IA (1–2 créditos/diseño) | No listado en sus planes de staging | No aplica | EN |
+| [REimagineHome](https://www.reimaginehome.ai/) | Sin restricción de país indicada | USD | Sí (planes de 19 a 119 $/mes) | IA (1–2 créditos/diseño) | No listado en sus planes de staging | No aplica | EN |
 | [PhotoAIVideo](https://www.photoaivideo.com/) | Sin restricción de país indicada | USD | Sí (plan Creator 450 $/año) | No (solo vídeo) | IA desde fotos (450 $/año por 52 proyectos) | Marca propia en planes de pago; plan gratis con marca de agua | EN |
-| [BoxBrownie](https://www.boxbrownie.com/virtual-staging) | Sí (muestra EUR desde España) | EUR | No (pago por imagen) | Diseñadores humanos (30 €/imagen desde España) | No listado (ofrece tours 360° y renders) | No aplica | EN, ES |
+| [BoxBrownie](https://www.boxbrownie.com/virtual-staging) | Sí (muestra EUR desde España) | EUR | No (pago por imagen) | Diseñadores humanos (21 €/imagen desde España) | No listado (ofrece tours 360° y renders) | No aplica | EN, ES |
 | [Styldod](https://www.styldod.com/) | Sin restricción de país indicada | USD | No (pago por encargo en USD) | Diseñadores humanos (16–23 $/imagen) | Edición humana de grabaciones propias (desde 60–80 $) | Según encargo del cliente | EN |
 | [Virtual Staging AI](https://www.virtualstagingai.app/) | No (no admite UE, EEE ni Reino Unido) | USD | Sí (mensual o anual, USD) | IA (6–150 fotos/mes, fuera de UE/UK) | No listado en su página de precios | No aplica | EN |
 
@@ -40,7 +40,7 @@ Casi todas las comparativas de home staging virtual y vídeo inmobiliario están
 
 ## 2. Coste real para 1 vivienda europea (8 fotos + 1 vídeo)
 
-Escenario base: **8 fotos editadas o amuebladas + 1 vídeo inmobiliario generado desde fotos**, usando tarifas habituales publicadas y comprobadas el **2026-11-22 (Pedra y AutoReel el 2026-12-25)**.
+Escenario base: **8 fotos editadas o amuebladas + 1 vídeo inmobiliario generado desde fotos**, usando tarifas habituales publicadas y comprobadas el **2026-11-22 (Pedra, AutoReel, REimagineHome y BoxBrownie el 2026-12-25)**.
 
 | Servicio | Prueba gratis / regalo | 8 fotos editadas | 1 vídeo desde fotos | Total combinado 1 vivienda |
 |---|---|---|---|---|
@@ -48,13 +48,13 @@ Escenario base: **8 fotos editadas o amuebladas + 1 vídeo inmobiliario generado
 | [Pedra](https://pedra.ai/es/pricing) | 7 créditos de imagen, 1 vídeo gratis y 1 tour virtual gratis (sin tarjeta) | Dentro del plan de 29 €/mes (8–16 de 100 créditos) | Dentro del plan de 29 €/mes (zoom ilimitado; 8 clips IA = 40 créditos) | 29 € de entrada mínima (primer mes de suscripción; 48–56 de 100 créditos si usa 8 clips de vídeo IA) |
 | [AutoReel](https://www.autoreelapp.com/pricing) | Prueba gratis de 7 días (cancelable) | Incluido en la suscripción Essential (multiángulo exige Growth) | Exige suscripción Essential (38 €/mes habitual; 19 € vídeo extra) | Exige suscripción trimestral o anual (Essential anual habitual equivalente a 456 €/año, o promo vigente) |
 | [ApplyDesign](https://www.applydesign.io/pricing) | La primera imagen es gratis | 96 $ en Auto staging (12 monedas × 8 $) u 80 $ en modo DIY (8 monedas × 10 $) | No ofrecido en su página de precios | 80–96 $ solo por 8 fotos (necesita otra herramienta para el vídeo) |
-| [REimagineHome](https://www.reimaginehome.ai/pricing) | 5 diseños gratis (sin tarjeta) | Dentro de la suscripción mensual inicial (desde 14 $/mes; plan Pro para fotos de referencia y texto) | No ofrecido en sus planes de staging | Suscripción mensual en USD solo para fotos (necesita otra herramienta para el vídeo) |
+| [REimagineHome](https://www.reimaginehome.ai/pricing) | 5 diseños gratis (sin tarjeta) | Dentro de la suscripción mensual inicial (desde 19 $/mes; plan Pro para fotos de referencia y texto) | No ofrecido en sus planes de staging | Suscripción mensual en USD solo para fotos (necesita otra herramienta para el vídeo) |
 | [PhotoAIVideo](https://www.photoaivideo.com/pricing) | 1 proyecto de vídeo gratis (5 generaciones, con marca de agua) | No ofrecido | Exige suscripción de pago (Creator 450 $/año; el proyecto gratis lleva marca de agua) | Solo suscripción de vídeo (450 $/año en Creator); necesita otra herramienta para amueblar fotos |
-| [BoxBrownie](https://www.boxbrownie.com/pricing) | Sin prueba gratuita de montaje virtual en la página de precios | 240 € (8 × 30 €) | No ofrecido | 240 € solo por 8 fotos (necesita otra herramienta para el vídeo) |
+| [BoxBrownie](https://www.boxbrownie.com/pricing) | Sin prueba gratuita de montaje virtual en la página de precios | 168 € (8 × 21 €) | No ofrecido | 168 € solo por 8 fotos (necesita otra herramienta para el vídeo) |
 | [Styldod](https://www.styldod.com/virtual-staging) | Sin cupo gratis en su tabla de precios | 128 $ (8 × 16 $ tarifa de volumen) | 60–80 $ (solo si grabas el vídeo en la vivienda) | 188–208 $ (exige grabar en la vivienda; entrega en 24–48 h o más) |
 | [Virtual Staging AI](https://www.virtualstagingai.app/prices) | Prueba incluida en planes (fuera de UE/EEE/Reino Unido) | No disponible en UE/EEE/UK (plan Standard en EE. UU.: 35 $/mes o 228 $/año) | No ofrecido en su página de precios | No disponible para clientes de la UE, el EEE ni el Reino Unido |
 
-*Notas: Veltas añade 1 vídeo de regalo por cada 75 € de una misma recarga y 1 vídeo para cada parte en la primera recarga de 25 € o más de una cuenta invitada (hasta 5 para quien invita). Las fotos sin cambios aplicables en Veltas no se cobran. Los precios de terceros reflejan las tarifas habituales publicadas en sus webs oficiales el 2026-11-22 (Pedra y AutoReel el 2026-12-25) y pueden cambiar.*
+*Notas: Veltas añade 1 vídeo de regalo por cada 75 € de una misma recarga y 1 vídeo para cada parte en la primera recarga de 25 € o más de una cuenta invitada (hasta 5 para quien invita). Las fotos sin cambios aplicables en Veltas no se cobran. Los precios de terceros reflejan las tarifas habituales publicadas en sus webs oficiales el 2026-11-22 (Pedra, AutoReel, REimagineHome y BoxBrownie el 2026-12-25) y pueden cambiar.*
 
 ---
 
@@ -96,7 +96,7 @@ Escenario base: **8 fotos editadas o amuebladas + 1 vídeo inmobiliario generado
 
 ### REimagineHome
 - **Para quién encaja mejor:** Rediseño interior, jardinería, exteriores y visualización con productos reales dentro de una suscripción mensual en dólares.
-- **Precios publicados (2026-11-22):** Fotos: Planes mensuales de créditos de 14 a 99 $/mes (Essential: 30 créditos/mes; 1 crédito/diseño, 2 con Real Products). Edición por texto, fotos de referencia y lotes exigen plan Pro o superior. Vídeo: No listado en sus planes de staging.
+- **Precios publicados (2026-12-25):** Fotos: Planes mensuales de créditos de 19 a 119 $/mes (Essential: 30 créditos/mes; 1 crédito/diseño, 2 con Real Products). Edición por texto, fotos de referencia y lotes exigen plan Pro o superior. Vídeo: No listado en sus planes de staging.
 - **Limitaciones verificables:** Suscripción recurrente en dólares; las fotos de referencia y la edición por texto quedan fuera del plan básico Essential; sin vídeo inmobiliario desde fotos.
 - **Fuente oficial:** [REimagineHome: precios oficiales](https://www.reimaginehome.ai/pricing)
 
@@ -108,8 +108,8 @@ Escenario base: **8 fotos editadas o amuebladas + 1 vídeo inmobiliario generado
 
 ### BoxBrownie
 - **Para quién encaja mejor:** Propiedades singulares o de lujo donde la agencia prefiere diseño 100 % manual por diseñadores humanos con cambios ilimitados durante 2 meses y entrega en 48 horas.
-- **Precios publicados (2026-11-22):** Fotos: 30 € por imagen (tarifa mostrada desde España el 22/11/2026); entrega en 48 horas; cambios ilimitados sin coste durante 2 meses. Vídeo: No ofrece vídeo inmobiliario con IA a partir de fotos.
-- **Limitaciones verificables:** Cuesta 150 veces más por foto que la edición con IA a 0,20 € (240 € frente a 1,60 € por 8 fotos); entrega en 48 horas; no crea vídeos inmobiliarios desde fotos.
+- **Precios publicados (2026-12-25):** Fotos: 21 € por imagen (tarifa mostrada desde España el 25/12/2026); entrega en 48 horas; cambios ilimitados sin coste durante 2 meses. Vídeo: No ofrece vídeo inmobiliario con IA a partir de fotos.
+- **Limitaciones verificables:** Cuesta 105 veces lo que la edición con IA a 0,20 € por foto (168 € frente a 1,60 € por 8 fotos); entrega en 48 horas; no crea vídeos inmobiliarios desde fotos.
 - **Fuente oficial:** [BoxBrownie: montaje virtual (visto desde España)](https://www.boxbrownie.com/virtual-staging) · [BoxBrownie: precios (visto desde España)](https://www.boxbrownie.com/pricing)
 
 ### Styldod

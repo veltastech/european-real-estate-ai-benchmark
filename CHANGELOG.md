@@ -2,6 +2,12 @@
 
 All notable dataset verifications and updates are documented here.
 
+## 2026-12-25 — BoxBrownie and REimagineHome correction (v1.1.1)
+
+- `BoxBrownie`: virtual staging corrected to €21/image as displayed from Spain (previously recorded as €30). Eight photos now cost €168 and the comparison with €0.20 AI staging is 105×.
+- `REimagineHome`: visible monthly plans corrected to $19–$119 (previously recorded as $14–$99). Essential is $19/month with 30 credits.
+- The other five services keep their 2026-11-22 reading.
+
 ## 2026-12-25 — Pedra and AutoReel price update (v1.1.0)
 
 - `Pedra`: annual plan now €252/year (previously €239). Pro Monthly unchanged at €29/month.

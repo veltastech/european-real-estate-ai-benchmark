@@ -150,7 +150,7 @@ Most online comparisons of real estate virtual staging and AI listing video tool
    - **Veltas:** **€13.55** standard (€1.60 for 8 photos + €11.95 video), or **€11.95** on a first listing using the 10 welcome gift edits (**€21.60** with both 16:9 and 9:16 videos). Prepaid wallet from €15, no recurring fee.
    - **Pedra:** **€29/month** minimum entry (100 credits/month; simple zoom videos unlimited, AI animation consumes 5 credits/clip).
    - **AutoReel:** quarterly or annual subscription required (Essential regular annual equivalent **€456/year** for 20 videos/year + 100 photo edits/year; temporary promos vary).
-   - **Human design teams (photos only):** **BoxBrownie** shows **€240** for 8 images (€30/image viewed from Spain, 48h); **Styldod** charges **$128** for 8 images ($16/image bulk, 24–48h) plus **$60–$80/video** only if you film raw footage yourself.
+   - **Human design teams (photos only):** **BoxBrownie** shows **€168** for 8 images (€21/image viewed from Spain, 48h); **Styldod** charges **$128** for 8 images ($16/image bulk, 24–48h) plus **$60–$80/video** only if you film raw footage yourself.
    - **USD pay-per-photo AI (photos only):** **ApplyDesign** costs **$96** for 8 auto-staged photos (12 coins × $8) or **$80** in DIY mode, with no AI video listed.
 4. **EU AI disclosure is mandatory since 2 August 2026:** Under Article 50(4) of the EU AI Act and portal policies such as Idealista's AI labelling and C2PA detection, agencies need unedited originals and clean unbranded exports for portals that prohibit logos (such as ImmoScout24).
 
@@ -274,7 +274,7 @@ Casi todas las comparativas de home staging virtual y vídeo inmobiliario están
    - **Veltas:** **13,55 €** en tarifa general (1,60 € por 8 fotos + 11,95 € vídeo) o **11,95 €** en la primera vivienda usando las 10 fotos de regalo (**21,60 €** con Horizontal + Vertical). Saldo prepago desde 15 €, sin cuota mensual.
    - **Pedra:** entrada mínima de **29 €/mes** (suscripción de 100 créditos/mes; zoom simple ilimitado, animación de vídeo con IA a 5 créditos por clip).
    - **AutoReel:** exige suscripción trimestral o anual (tarifa habitual anual Essential equivalente a **456 €/año** con 20 vídeos/año y 100 ediciones de fotos/año; promociones temporales aparte).
-   - **Equipos humanos (solo fotos):** **BoxBrownie** muestra **240 €** por 8 imágenes (30 €/imagen desde España, 48 h); **Styldod** cobra **128 $** por 8 imágenes (16 $/imagen en volumen, 24–48 h) más **60–80 $/vídeo** únicamente si grabas el vídeo tú mismo.
+   - **Equipos humanos (solo fotos):** **BoxBrownie** muestra **168 €** por 8 imágenes (21 €/imagen desde España, 48 h); **Styldod** cobra **128 $** por 8 imágenes (16 $/imagen en volumen, 24–48 h) más **60–80 $/vídeo** únicamente si grabas el vídeo tú mismo.
    - **Pago por foto en USD (solo fotos):** **ApplyDesign** cuesta **96 $** por 8 fotos en modo automático (12 monedas × 8 $) u **80 $** en modo manual DIY, sin vídeo inmobiliario listado.
 4. **Etiquetado obligatorio en la UE desde el 2 de agosto de 2026:** El art. 50.4 del Reglamento de IA y las reglas de portales como Idealista (etiqueta visible y detección C2PA) o ImmoScout24 (sin logotipos) hacen clave conservar siempre las originales y contar con copia sin marca.
 
